@@ -1,27 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Upload, Sparkles, Youtube, Instagram, Share2, ChevronDown, Check, Activity, LayoutDashboard, Settings, Plus, History, X, Terminal, Shield, LayoutGrid, Image, Globe, RotateCcw, Calendar, AlertTriangle, KeyRound, Bot, Users, Smartphone, ExternalLink, Copy, CheckCircle2, Mail, Loader2, Download } from 'lucide-react';
-import KeyInput from './components/KeyInput';
-import MediaInput from './components/MediaInput';
-import ResultCard from './components/ResultCard';
-import ProcessingAnimation from './components/ProcessingAnimation';
-// import Gallery from './components/Gallery';
-import ThumbnailStudio from './components/ThumbnailStudio';
-import SaaShortsTab from './components/SaaShortsTab';
-import UGCGallery from './components/UGCGallery';
-import ScheduleWeekModal from './components/ScheduleWeekModal';
-import UsageMeter from './components/UsageMeter';
-import TopUpModal from './components/TopUpModal';
-import StarBanner from './components/StarBanner';
-import PlanChoiceModal from './components/PlanChoiceModal';
-import TrialUpgradeModal from './components/TrialUpgradeModal';
-import LoginModal from './components/LoginModal';
-import TrialGate from './components/TrialGate';
-import AdvancedBanner from './components/AdvancedBanner';
-import HistoryTab from './components/HistoryTab';
-import ProfileMenu from './components/ProfileMenu';
-import Modal from './components/ui/Modal';
-import { useAuth } from './contexts/AuthContext';
-import { apiFetch, apiJson, QuotaError } from './lib/api';
+import React from 'react';
+import DashboardApp from './DashboardApp';
+
+export default function App() {
+  return <DashboardApp />;
+}
 
 // Enhanced "Encryption" using XOR + Base64 with a Salt
 // This is better than plain Base64 but still client-side.
