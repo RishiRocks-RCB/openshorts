@@ -1144,8 +1144,11 @@ if BILLING_ENABLED:
 
 # MCP server (/mcp): the pipeline as agent-callable tools. Works in both modes —
 # cloud requires an osk_ API key, self-host keeps BYOK (see mcp_server.py).
-import mcp_server as _mcp_server
-app.include_router(_mcp_server.router)
+try:
+    import mcp_server as _mcp_server
+    app.include_router(_mcp_server.router)
+except ImportError:
+    pass  # ML modules not available, MCP server skipped
 
 # Enable CORS for frontend. Cloud mode locks this down to the configured origins;
 # self-host keeps the permissive wildcard it has always used.
@@ -1890,11 +1893,21 @@ async def _ensure_job_files(job_id: str, request: Request) -> bool:
         return False
 
 
-from editor import VideoEditor
-from subtitles import generate_srt, generate_ass, burn_subtitles, generate_srt_from_video
-from hooks import add_hook_to_video
-from translate import translate_video, get_supported_languages
-from thumbnail import analyze_video_for_titles, refine_titles, generate_thumbnail, generate_youtube_description
+# ML modules - optional, loaded with try-except for lightweight deployments
+try:
+    from editor import VideoEditor
+    from subtitles import generate_srt, generate_ass, burn_subtitles, generate_srt_from_video
+    from hooks import add_hook_to_video
+    from translate import translate_video, get_supported_languages
+    from thumbnail import analyze_video_for_titles, refine_titles, generate_thumbnail, generate_youtube_description
+    ML_AVAILABLE = True
+except ImportError:
+    ML_AVAILABLE = False
+    VideoEditor = None
+    generate_srt = generate_ass = burn_subtitles = generate_srt_from_video = None
+    add_hook_to_video = None
+    translate_video = get_supported_languages = None
+    analyze_video_for_titles = refine_titles = generate_thumbnail = generate_youtube_description = None
 
 class EditRequest(BaseModel):
     job_id: str
@@ -3440,16 +3453,21 @@ async def thumbnail_publish_status(publish_id: str):
 # SaaSShorts: AI UGC Video Generator for SaaS Products
 # ═══════════════════════════════════════════════════════════════════════
 
-from saasshorts import (
-    scrape_website,
-    research_saas_online,
-    analyze_saas,
-    generate_scripts,
-    generate_full_video,
-    generate_actor_images,
-    get_elevenlabs_voices,
-    DEFAULT_VOICES,
-)
+try:
+    from saasshorts import (
+        scrape_website,
+        research_saas_online,
+        analyze_saas,
+        generate_scripts,
+        generate_full_video,
+        generate_actor_images,
+        get_elevenlabs_voices,
+        DEFAULT_VOICES,
+    )
+except ImportError:
+    scrape_website = research_saas_online = analyze_saas = None
+    generate_scripts = generate_full_video = generate_actor_images = None
+    get_elevenlabs_voices = DEFAULT_VOICES = None
 
 # State for SaaSShorts jobs (separate from video processing jobs)
 saas_jobs: Dict[str, Dict] = {}
