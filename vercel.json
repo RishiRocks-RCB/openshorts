@@ -1,0 +1,7 @@
+{
+  "buildCommand": "cd dashboard && npm install && npm run build",
+  "outputDirectory": "dashboard/dist",
+  "env": {
+    "VITE_API_URL": "https://openshorts-08ud.onrender.com"
+  }
+}
