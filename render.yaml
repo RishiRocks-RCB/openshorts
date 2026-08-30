@@ -3,8 +3,8 @@ services:
     name: openshorts
     runtime: python
     plan: free
-    buildCommand: pip install -r requirements-render.txt
-    startCommand: uvicorn app:app --host 0.0.0.0 --port 8080
+    buildCommand: pip install fastapi uvicorn
+    startCommand: uvicorn app_lite:app --host 0.0.0.0 --port 8080
     envVars:
       - key: PYTHON_VERSION
         value: 3.11
